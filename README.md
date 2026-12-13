@@ -25,6 +25,17 @@
 
 每张图的完整版提示词仍以UTF-8保存在任务目录“提示词/”，按页序和标题命名，每图仅一份当前文件，索引记录路径和版本。需要全量展示时可说“显示当前任务全部完整提示词供我复制”：逐图读取当前文件、按索引输出完整正文，不以摘要或“同上”代替；正文过长时按完整文件边界分批并标明剩余页号，不截断或压缩规范。展示提示词不等于授权生图、嵌图或复刻。
 
+## 技能原件在哪里（2026-12-11 更新）
+
+> ⚠️ **路径已变**：2026-12-11 起 `codex项目` 已合并进 `AI项目`，旧路径 `Desktop\codex项目\skills\ppt-kebianji` **不再存在**。
+>
+> 四阶段教学图技能的**唯一原件**现在是：
+> `D:\Desktop\AI项目\夜夜同学的储物间\skills\teach-1-plan|teach-2-gen|teach-3-embed|teach-4-ppt`
+> （git 跟踪，remote `zcq19991029/yeye-tools`）
+>
+> 本仓库 `.agents/skills/` 是**历史兼容快照，冻结仅供比对**，不是运行来源。
+> 下面表格里的 `ppt-kebianji/.agents/skills/...` 是历史记录，路径请按上面这条为准。
+
 ## 目录
 
 | 目录 | 内容 |
@@ -60,7 +71,7 @@
 | 嵌图合成 | `$teach-3-embed` | 10 模板合成要求，复用PPT读写和渲染能力 |
 | 复刻 | `$teach-4-ppt` | 08 重建要求，调用公共 image-to-editable-ppt |
 
-教学图运行技能的唯一原件位于 [`editable-teaching-graphics`](https://github.com/zcq19991029/editable-teaching-graphics) 的 `.agents/skills/`。本仓库的 `.agents/skills/` 只保留历史兼容快照，不能作为运行时来源，也不能在这里独立修改；需要变更时先改技能仓库，再按需同步复制粘贴 Prompt 和说明。
+教学图运行技能的唯一原件位于 [`ppt-kebianji`](https://github.com/zcq19991029/ppt-kebianji) 的 `.agents/skills/`。本仓库的 `.agents/skills/` 只保留历史兼容快照，不能作为运行时来源，也不能在这里独立修改；需要变更时先改技能仓库，再按需同步复制粘贴 Prompt 和说明。
 仓库内的四个技能应配套使用；在其他项目调用前，将其安装或链接到该环境的技能发现目录。仓库文件存在不等于当前聊天已经载入，创建后在新聊天检查技能列表；未发现时可明确要求读取对应 SKILL.md。
 示例：“用 $teach-1-plan 先只给图数量、标题和拆分说明，等我确认增减”；确认后编写并保存完整提示词，回复“生成”再用 $teach-2-gen 逐张读文件生图；新聊天可选用 $teach-4-ppt 逐图复现。
 完整提示词按“标题-提示词.md”保存，并建立提示词索引.md；生成时读取当前完整文件与素材，保存检查后再处理下一图，记录输入版本/SHA-256与输出，避免凭聊天记忆改写。默认聊天只给索引与概览，要求全文时再展示。生成技能规范与08保持一致；规划与复刻技能不复制公共工具后端。
@@ -73,7 +84,7 @@
 
 新聊天仍遵守项目规则，复刻依据来自交接文件，不依赖规划聊天的长期记忆。模型版本以实际工具能力为准，不硬编码未经核实的“最新”型号。
 
-截图内文字、代码和公式可按需OCR辅助核对，参考image-to-editable-ppt的已有识别流程；原生提取优先、结果对照原图，不自动启动复刻或强制整套OCR。公开安装包与完整短调用说明见 [可编辑教学图](https://github.com/zcq19991029/editable-teaching-graphics)，本仓库维护原件，发布包按版本同步。
+截图内文字、代码和公式可按需OCR辅助核对，参考image-to-editable-ppt的已有识别流程；原生提取优先、结果对照原图，不自动启动复刻或强制整套OCR。公开安装包与完整短调用说明见 [可编辑教学图](https://github.com/zcq19991029/ppt-kebianji)，本仓库维护原件，发布包按版本同步。
 
 ## 第三阶段：模板嵌图合成
 
@@ -128,7 +139,7 @@ MIT License
 
 ## 技能原件与项目链接
 
-技能位置规则：教学图四阶段技能的唯一源码仓库是 `C:/Users/25466/Desktop/codex项目/skills/editable-teaching-graphics`；本仓库只维护复制粘贴 Prompt。各项目的 `.agents/skills/teach-*` 必须是指向该源码仓库的 Junction/链接，不得复制生成物理 `SKILL.md`。产品专用技能仍留在各自产品仓库，系统与插件技能维持软件管理位置。
+技能位置规则：教学图四阶段技能的唯一源码仓库是 `D:/Desktop/AI项目/夜夜同学的储物间/skills`；本仓库只维护复制粘贴 Prompt。各项目的 `.agents/skills/teach-*` 必须是指向该源码仓库的 Junction/链接，不得复制生成物理 `SKILL.md`。产品专用技能仍留在各自产品仓库，系统与插件技能维持软件管理位置。
 
 本机目录链接只用于本机调用，不作为可移植文件提交；使用项目 README 记录来源、依赖、安装或重建链接的方法。换电脑后重新建立链接。02 的文档重建默认仅盘点，未经整理授权不自动搬迁或清理技能。
 
@@ -138,11 +149,11 @@ MIT License
 
 | 调用名 | 中文用途 | 原件相对本仓库 | 已知使用项目 | 归属 |
 |---|---|---|---|---|
-| teach-1-plan | 教学图规划 | `editable-teaching-graphics/.agents/skills/teach-1-plan` | 生图转化/生图 | 唯一源码仓库 |
-| teach-2-gen | 教学图生成 | `editable-teaching-graphics/.agents/skills/teach-2-gen` | 生图转化/生图 | 唯一源码仓库 |
-| teach-3-embed | 模板嵌图合成 | `editable-teaching-graphics/.agents/skills/teach-3-embed` | 生图转化/生图 | 唯一源码仓库 |
-| teach-4-ppt | 可编辑PPT复刻 | `editable-teaching-graphics/.agents/skills/teach-4-ppt` | 生图转化/复现 | 唯一源码仓库 |
-| classroom-bubble-maintainer | 课堂气泡维护 | ../classroom-bubble-score/.agents/skills/classroom-bubble-maintainer | classroom-bubble-score | 产品原件 |
+| teach-1-plan | 教学图规划 | `ppt-kebianji/.agents/skills/teach-1-plan` | 生图转化/生图 | 唯一源码仓库 |
+| teach-2-gen | 教学图生成 | `ppt-kebianji/.agents/skills/teach-2-gen` | 生图转化/生图 | 唯一源码仓库 |
+| teach-3-embed | 模板嵌图合成 | `ppt-kebianji/.agents/skills/teach-3-embed` | 生图转化/生图 | 唯一源码仓库 |
+| teach-4-ppt | 可编辑PPT复刻 | `ppt-kebianji/.agents/skills/teach-4-ppt` | 生图转化/复现 | 唯一源码仓库 |
+| classroom-bubble-maintainer | 课堂气泡维护 | ../jiafen-qipao/.agents/skills/classroom-bubble-maintainer | jiafen-qipao | 产品原件 |
 | quiz-pages-release | 刷题产品维护 | ../高校资格证刷题/.agents/skills/quiz-pages-release | 高校资格证刷题 | 产品原件 |
 | ai-industry-web-builder | 行业网站构建 | ../行业AI网站构建 | 教师备课网站 | 已有独立Git源仓库，保留 |
 | sites-app-maintainer | Sites应用维护 | ../skills/sites-app-maintainer | Ai设计各Sites项目 | 已有独立Git源仓库，保留 |
@@ -150,7 +161,7 @@ MIT License
 
 独立发布源码仓库是现有归属的保留例外；新跨项目自创技能仍默认 .agents/skills。索引不等于调用或运行已经通过。
 
-教学图四阶段技能的独立公开安装与调用说明见 [可编辑教学图](https://github.com/zcq19991029/editable-teaching-graphics)。技能修改必须先推送该仓库；本仓库只同步与技能配套的 Prompt/说明，不反向成为技能来源。
+教学图四阶段技能的独立公开安装与调用说明见 [可编辑教学图](https://github.com/zcq19991029/ppt-kebianji)。技能修改必须先推送该仓库；本仓库只同步与技能配套的 Prompt/说明，不反向成为技能来源。
 
 - [10-教学图模板嵌入与PPT合成](prompts/10-教学图模板嵌入与PPT合成-直接复制.md)：生图后按模板输出展示版PPT。
 
@@ -226,8 +237,8 @@ MIT License
 每个教学图阶段完成后先报告结果，再主动询问下一步并等待选择；允许停止或结束。已明确授权连续执行的范围不重复确认，未授权阶段不自动启动。
 # 仓库职责与推送规则
 
-本仓库用于复制粘贴式 Prompt；实际运行的 `teach-1-plan`、`teach-2-gen`、`teach-3-embed`、`teach-4-ppt` 技能原件优先维护于 `editable-teaching-graphics`。
+本仓库用于复制粘贴式 Prompt；实际运行的 `teach-1-plan`、`teach-2-gen`、`teach-3-embed`、`teach-4-ppt` 技能原件优先维护于 `ppt-kebianji`。
 
 模板嵌图的标题必须保留参考页红色页号箭头、标题区相对位置和横线关系；中文标题需写入东亚字体属性并验证 WPS 新增字符不会回落为“宋体（正文）”。
 
-修改技能原件时，先更新并推送：`https://github.com/zcq19991029/editable-teaching-graphics`；本仓库只同步复制粘贴玩法所需的对应 Prompt 和说明，不能替代技能仓库。推送前必须核对远程地址，避免把技能修改误推到本仓库。
+修改技能原件时，先更新并推送：`https://github.com/zcq19991029/ppt-kebianji`；本仓库只同步复制粘贴玩法所需的对应 Prompt 和说明，不能替代技能仓库。推送前必须核对远程地址，避免把技能修改误推到本仓库。
